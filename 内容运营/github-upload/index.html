@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大学生内容运营与业务文案助手</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-13Z" />
+            <path d="M8 8h8M8 12h8M8 16h5" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">个人内容运营后台</p>
+          <h1>大学生内容运营与业务文案助手</h1>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#workbench">工作台</a>
+        <a href="#accounts">账号定位</a>
+        <a href="#generator">内容生成</a>
+        <a href="#planner">批量计划</a>
+        <a href="#topics">选题库</a>
+        <a href="#review">复盘分析</a>
+        <a href="#compliance">合规边界</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="workbench" class="section section-start">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Workbench</p>
+            <h2>内容运营工作台</h2>
+          </div>
+          <p class="section-note">打开后先看账号、流程和当前产出结构，少绕路，直接进入内容生产。</p>
+        </div>
+
+        <div class="overview-grid" id="accountOverview"></div>
+
+        <div class="workflow-wrap">
+          <div class="block-heading">
+            <h3>默认工作流</h3>
+            <p>每次生成内容前，先确认平台、人设、目标和边界。</p>
+          </div>
+          <div class="workflow-steps" id="workflowSteps" aria-label="内容工作流步骤"></div>
+          <div class="workflow-detail" id="workflowDetail"></div>
+        </div>
+      </section>
+
+      <section id="accounts" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Positioning</p>
+            <h2>账号定位</h2>
+          </div>
+          <p class="section-note">五个账号分开承接，避免论文、招聘、实习和闲鱼服务混在同一条内容里。</p>
+        </div>
+        <div class="account-tabs" id="accountTabs" role="tablist"></div>
+        <div class="account-detail" id="accountDetail"></div>
+      </section>
+
+      <section id="generator" class="section section-tint">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Generator</p>
+            <h2>内容生成面板</h2>
+          </div>
+          <p class="section-note">先填主题和目标，右侧会根据平台自动切换输出结构。</p>
+        </div>
+
+        <div class="generator-layout">
+          <form class="generator-form" id="generatorForm">
+            <label>
+              <span>平台选择</span>
+              <select id="platformSelect" name="platform">
+                <option value="小红书">小红书</option>
+                <option value="抖音">抖音</option>
+                <option value="闲鱼">闲鱼</option>
+                <option value="一稿多用">一稿多用</option>
+              </select>
+            </label>
+
+            <label>
+              <span>账号选择</span>
+              <select id="accountSelect" name="account"></select>
+            </label>
+
+            <label class="wide-field">
+              <span>内容主题</span>
+              <input id="topicInput" name="topic" type="text" placeholder="例如：论文题目太大、数据不好找" />
+            </label>
+
+            <label>
+              <span>内容目的</span>
+              <select id="purposeSelect" name="purpose">
+                <option>涨收藏</option>
+                <option>引发评论</option>
+                <option>建立信任</option>
+                <option>服务介绍</option>
+                <option>数据复盘</option>
+              </select>
+            </label>
+
+            <label>
+              <span>输出模式</span>
+              <select id="modeSelect" name="mode">
+                <option>学习模式</option>
+                <option>直接发布</option>
+                <option>批量运营</option>
+                <option>内部练习</option>
+                <option>改写模式</option>
+                <option>一稿多用</option>
+              </select>
+            </label>
+
+            <label>
+              <span>目标受众</span>
+              <select id="audienceSelect" name="audience">
+                <option>正在写论文的学生</option>
+                <option>专科生</option>
+                <option>普通本科生</option>
+                <option>自考本科</option>
+                <option>大三大四</option>
+                <option>找实习兼职</option>
+                <option>刚毕业求职</option>
+              </select>
+            </label>
+
+            <fieldset class="business-field">
+              <legend>是否需要业务承接</legend>
+              <label><input type="radio" name="business" value="否" checked /> 否</label>
+              <label><input type="radio" name="business" value="轻微提及" /> 轻微提及</label>
+              <label><input type="radio" name="business" value="是" /> 是</label>
+            </fieldset>
+
+            <button class="primary-button" type="button" id="generateBriefBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18M5 10l7-7 7 7" />
+              </svg>
+              生成制作简报
+            </button>
+          </form>
+
+          <aside class="template-panel" aria-live="polite">
+            <div class="block-heading">
+              <h3>预计输出结构</h3>
+              <p id="templateHint">小红书图文内容模板</p>
+            </div>
+            <div class="template-list" id="templateList"></div>
+            <div class="brief-box" id="briefBox"></div>
+          </aside>
+        </div>
+
+        <div class="template-showcase">
+          <div class="block-heading">
+            <h3>平台模板</h3>
+            <p>不同平台不是简单缩短文案，而是改变表达方式。</p>
+          </div>
+          <div class="template-tabs" id="templateTabs" role="tablist"></div>
+          <div class="template-detail" id="templateDetail"></div>
+        </div>
+      </section>
+
+      <section id="planner" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Planner</p>
+            <h2>批量内容计划</h2>
+          </div>
+          <p class="section-note">默认按一个人可执行的节奏安排，同一天最多两条主要内容。</p>
+        </div>
+        <div class="table-toolbar">
+          <button class="ghost-button" type="button" id="resetPlanBtn">恢复示例计划</button>
+          <span>状态可直接切换：待写、待拍摄、待发布、已发布、待复盘。</span>
+        </div>
+        <div class="table-scroll">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>平台</th>
+                <th>账号</th>
+                <th>发布时间</th>
+                <th>主题</th>
+                <th>标题</th>
+                <th>内容形式</th>
+                <th>核心目的</th>
+                <th>是否需要拍摄</th>
+                <th>当前状态</th>
+              </tr>
+            </thead>
+            <tbody id="planRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="topics" class="section section-tint">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Topic Library</p>
+            <h2>长期选题库</h2>
+          </div>
+          <p class="section-note">按平台、账号和内容方向筛选，快速找到下一条可以写的题。</p>
+        </div>
+        <div class="filter-row">
+          <label>
+            <span>平台</span>
+            <select id="topicPlatformFilter">
+              <option value="全部">全部</option>
+              <option value="小红书">小红书</option>
+              <option value="抖音">抖音</option>
+              <option value="闲鱼">闲鱼</option>
+            </select>
+          </label>
+          <label>
+            <span>账号</span>
+            <select id="topicAccountFilter">
+              <option value="全部">全部</option>
+            </select>
+          </label>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+      </section>
+
+      <section id="review" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Review</p>
+            <h2>数据复盘分析</h2>
+          </div>
+          <p class="section-note">不要只看点赞，优先观察收藏率、评论质量、私信数量和咨询准确度。</p>
+        </div>
+        <div class="review-layout">
+          <form class="review-form" id="reviewForm">
+            <label><span>浏览量</span><input type="number" id="viewsInput" min="0" value="1200" /></label>
+            <label><span>点赞数</span><input type="number" id="likesInput" min="0" value="36" /></label>
+            <label><span>收藏数</span><input type="number" id="savesInput" min="0" value="58" /></label>
+            <label><span>评论数</span><input type="number" id="commentsInput" min="0" value="12" /></label>
+            <label><span>私信数</span><input type="number" id="messagesInput" min="0" value="5" /></label>
+            <label><span>咨询数</span><input type="number" id="consultsInput" min="0" value="3" /></label>
+            <label><span>成交情况</span><input type="text" id="dealInput" value="暂无成交，咨询较具体" /></label>
+            <label><span>发布时间</span><input type="text" id="publishTimeInput" value="20:30" /></label>
+            <label class="wide-field"><span>内容主题</span><input type="text" id="reviewTopicInput" value="论文题目太大、数据不好找" /></label>
+            <label class="wide-field"><span>标题</span><input type="text" id="reviewTitleInput" value="论文题目别急着定，先看数据能不能找到" /></label>
+          </form>
+          <div class="review-panel">
+            <div class="metric-grid" id="metricGrid"></div>
+            <div class="analysis-list" id="analysisList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compliance" class="section section-tint">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Boundaries</p>
+            <h2>合规边界</h2>
+          </div>
+          <p class="section-note">流量效果和真实合规冲突时，优先保证真实与合规。</p>
+        </div>
+        <div class="compliance-grid" id="complianceGrid"></div>
+      </section>
+
+      <section id="schedule" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Timing</p>
+            <h2>发布时间参考</h2>
+          </div>
+          <p class="section-note">运营两周后，以真实后台数据为准调整时间。</p>
+        </div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </section>
+    </main>
+
+    <button class="to-top" type="button" id="toTopBtn" aria-label="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19V5M6 11l6-6 6 6" />
+      </svg>
+    </button>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
