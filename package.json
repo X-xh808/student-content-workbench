@@ -1,0 +1,18 @@
+{
+  "name": "student-content-workbench",
+  "version": "0.1.0",
+  "description": "A visual content operations workbench for student-focused social media accounts.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "content-operations",
+    "student",
+    "xiaohongshu",
+    "douyin",
+    "xianyu"
+  ],
+  "author": "",
+  "license": "MIT"
+}
